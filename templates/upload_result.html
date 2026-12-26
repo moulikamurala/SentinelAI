@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentinel AI | CSV Analysis Report</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d19;
+            color: #e5eaf5;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #60a5fa;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #94a3b8;
+        }
+
+        .result {
+            background: #19263d;
+            border: 1px solid #293b57;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #60a5fa;
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        h3 {
+            color: #93c5fd;
+            margin: 18px 0 12px;
+        }
+
+        p {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: #111c30;
+            border: 1px solid #30415e;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .stat-card p {
+            color: #94a3b8;
+        }
+
+        .stat-card h3 {
+            font-size: 30px;
+            margin: 10px 0;
+            color: #38bdf8;
+        }
+
+        .high {
+            color: #f87171 !important;
+        }
+
+        .medium {
+            color: #facc15 !important;
+        }
+
+        .low {
+            color: #4ade80 !important;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #3b1e2b;
+            color: #f87171;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 650px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #35445c;
+            padding: 14px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #101a2d;
+            color: #60a5fa;
+        }
+
+        td {
+            color: #dbeafe;
+        }
+
+        tr:hover {
+            background: #24334c;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .success-text {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .warning-text {
+            color: #facc15;
+            font-weight: bold;
+        }
+
+        .risk-score {
+            font-size: 38px;
+            font-weight: bold;
+            color: #f87171;
+            margin: 10px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 20px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            background: #0369a1;
+        }
+
+        .empty {
+            color: #94a3b8;
+            padding: 15px;
+        }
+
+        @media(max-width: 700px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .result {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Sentinel AI - CSV Analysis Report</h1>
+        <p>Autonomous Cybersecurity Investigation System</p>
+    </div>
+
+    {% if result.status == "success" %}
+
+        <!-- WORKFLOW SUMMARY -->
+        <div class="result">
+
+            <h2>Workflow Completed</h2>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Total Security Logs</p>
+                    <h3>
+                        {{ result.log_monitoring.total_logs }}
+                    </h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Failed Logins</p>
+                    <h3 class="high">
+                        {{ result.log_monitoring.failed_logins | length }}
+                    </h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Successful Logins</p>
+                    <h3 class="low">
+                        {{ result.log_monitoring.successful_logins | length }}
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AGENT STATUS -->
+        <div class="result">
+
+            <h2>Five-Agent Execution Summary</h2>
+
+            <ul>
+                <li>
+                    <span class="success-text">Completed</span>
+                    - Log Monitoring Agent
+                </li>
+
+                <li>
+                    <span class="success-text">Completed</span>
+                    - Threat Detection Agent
+                </li>
+
+                <li>
+                    <span class="success-text">Completed</span>
+                    - Evidence Collection Agent
+                </li>
+
+                <li>
+                    <span class="success-text">Completed</span>
+                    - Risk Analysis Agent
+                </li>
+
+                <li>
+                    <span class="success-text">Completed</span>
+                    - Response Agent
+                </li>
+            </ul>
+
+        </div>
+
+
+        <!-- THREAT DETECTION -->
+        <div class="result">
+
+            <h2>Threat Detection</h2>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Total Threat Indicators</p>
+
+                    <h3 class="high">
+                        {{ result.threat_detection.threat_count }}
+                    </h3>
+                </div>
+
+            </div>
+
+            <h3>Detected Threat Details</h3>
+
+            {% if result.threat_detection.threats %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Threat Type</th>
+                                <th>Severity</th>
+                                <th>Username</th>
+                                <th>Source IP</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for threat in result.threat_detection.threats %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ threat.type }}
+                                    </td>
+
+                                    <td>
+                                        <span class="badge">
+                                            {{ threat.severity }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {{ threat.get("username", "Not available") }}
+                                    </td>
+
+                                    <td>
+                                        {{ threat.get("source_ip", "Not available") }}
+                                    </td>
+
+                                    <td>
+                                        {{ threat.description }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No threat indicators detected.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- MITRE ATT&CK MAPPING -->
+        <div class="result">
+
+            <h2>MITRE ATT&CK Framework Mapping</h2>
+
+            <p>
+                Mapping detected security indicators to relevant
+                MITRE ATT&CK techniques.
+            </p>
+
+            {% if result.threat_detection.threats %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Detected Indicator</th>
+                                <th>MITRE Technique ID</th>
+                                <th>Technique Name</th>
+                                <th>Tactic</th>
+                                <th>Mapping Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for threat in result.threat_detection.threats %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ threat.type }}
+                                    </td>
+
+                                    <td>
+                                        {{ threat.get("mitre_technique", "Not mapped") }}
+                                    </td>
+
+                                    <td>
+                                        {{ threat.get("mitre_name", "Not available") }}
+                                    </td>
+
+                                    <td>
+                                        {{ threat.get("mitre_tactic", "Not determined") }}
+                                    </td>
+
+                                    <td>
+                                        {{ threat.get("mitre_status", "Not mapped") }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No threat indicators available for MITRE mapping.
+                </p>
+
+            {% endif %}
+
+            <p class="warning-text">
+                Note: MITRE mappings are possible technique matches,
+                not confirmation of an actual attack.
+            </p>
+
+        </div>
+
+
+
+
+        <!-- EVIDENCE COLLECTION -->
+        <div class="result">
+
+            <h2>Evidence Collection</h2>
+
+            <p>
+                Evidence Collected:
+                <strong>
+                    {{ result.evidence_collection.evidence_count }}
+                </strong>
+            </p>
+
+            {% if result.evidence_collection.evidence %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Evidence ID</th>
+                                <th>Threat Type</th>
+                                <th>Severity</th>
+                                <th>Username</th>
+                                <th>Source IP</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in result.evidence_collection.evidence %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ item.evidence_id }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.threat_type }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.severity }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.username }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.source_ip }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.description }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No evidence records available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- RISK ANALYSIS -->
+        <div class="result">
+
+            <h2>Risk Analysis</h2>
+
+            <p>Risk Score</p>
+
+            <div class="risk-score">
+                {{ result.risk_analysis.risk_score }}/100
+            </div>
+
+            <p>
+                Risk Level:
+
+                {% if result.risk_analysis.risk_level == "HIGH" %}
+
+                    <span class="high">HIGH</span>
+
+                {% elif result.risk_analysis.risk_level == "MEDIUM" %}
+
+                    <span class="medium">MEDIUM</span>
+
+                {% else %}
+
+                    <span class="low">
+                        {{ result.risk_analysis.risk_level }}
+                    </span>
+
+                {% endif %}
+            </p>
+
+            <p>
+                {{ result.risk_analysis.explanation }}
+            </p>
+
+            <p>
+                High Severity Indicators:
+                {{ result.risk_analysis.high_count }}
+            </p>
+
+            <p>
+                Medium Severity Indicators:
+                {{ result.risk_analysis.medium_count }}
+            </p>
+
+            <p>
+                Low Severity Indicators:
+                {{ result.risk_analysis.low_count }}
+            </p>
+
+        </div>
+        <!-- GEMINI AI INVESTIGATION -->
+<div class="result">
+
+    <h2>Gemini AI Investigation</h2>
+
+    <p>AI-powered analysis of uploaded security logs.</p>
+
+    <div id="gemini-loading">
+
+        <p>🤖 Gemini AI is investigating security logs...</p>
+
+        <p>Please wait. Your Five-Agent report is already available.</p>
+
+    </div>
+
+    <div
+        id="gemini-output"
+        style="white-space: pre-wrap; line-height: 1.8;"
+    ></div>
+
+</div>
+
+{% if gemini_task_id %}
+
+<script>
+
+    const taskId = "{{ gemini_task_id }}";
+
+    function checkGeminiStatus() {
+
+        fetch("/gemini-status/" + taskId)
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                if (data.status === "completed") {
+
+                    document.getElementById("gemini-loading").style.display = "none";
+
+                    document.getElementById("gemini-output").textContent = data.result;
+
+                }
+
+                else if (data.status === "error") {
+
+                    document.getElementById("gemini-loading").innerText =
+                        "Gemini AI analysis unavailable: " + data.result;
+
+                }
+
+                else {
+
+                    setTimeout(checkGeminiStatus, 2000);
+
+                }
+
+            })
+
+            .catch(error => {
+
+                document.getElementById("gemini-loading").innerText =
+                    "Unable to check Gemini status. Please refresh the page.";
+
+            });
+
+    }
+
+    checkGeminiStatus();
+
+</script>
+
+{% else %}
+
+<script>
+
+    document.getElementById("gemini-loading").innerText =
+        "Gemini analysis skipped because the agent workflow failed.";
+
+</script>
+
+{% endif %}
+
+
+        <!-- RESPONSE ACTIONS -->
+        <div class="result">
+
+            <h2>Recommended Response Actions</h2>
+
+            <ul>
+
+                {% for action in result.response.recommended_actions %}
+
+                    <li>{{ action }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <p>
+                Human Approval Required:
+
+                <strong>
+                    {{ result.response.human_approval_required }}
+                </strong>
+            </p>
+
+            <p>
+                Action Executed:
+
+                <strong class="warning-text">
+                    {{ result.response.action_executed }}
+                </strong>
+            </p>
+
+            <p class="success-text">
+                {{ result.response.message }}
+            </p>
+
+        </div>
+
+
+        <!-- IMPORTANT NOTE -->
+        <div class="result">
+
+            <h2>Investigation Note</h2>
+
+            <p>
+                The displayed findings are security indicators
+                identified from the uploaded CSV records.
+            </p>
+
+            <p>
+                These indicators do not independently confirm
+                a real cyberattack.
+            </p>
+
+            <p>
+                All response actions require human approval.
+                No account or IP address has been automatically blocked.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="result">
+
+            <h2>Workflow Error</h2>
+
+            <p>
+                Failed Stage:
+                {{ result.stage }}
+            </p>
+
+            <p>
+                Error Message:
+                {{ result.message }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <a href="/" class="back-button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

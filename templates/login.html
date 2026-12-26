@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel AI | Secure Access</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #070d18;
+            color: #eaf2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 550px;
+            height: 550px;
+            background: #087dbb;
+            filter: blur(180px);
+            opacity: .15;
+            top: -180px;
+            left: -150px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #3158a8;
+            filter: blur(180px);
+            opacity: .13;
+            bottom: -180px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            background: rgba(15, 25, 43, .92);
+            border: 1px solid #263951;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 30px 100px rgba(0,0,0,.5);
+        }
+
+        /* LEFT BRAND SECTION */
+
+        .brand-section {
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background:
+                linear-gradient(145deg, rgba(12, 40, 66, .95), rgba(8, 17, 32, .98));
+            border-right: 1px solid #263951;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(56,189,248,.12);
+            border-radius: 50%;
+            right: -120px;
+            top: 100px;
+            box-shadow:
+                0 0 0 35px rgba(56,189,248,.025),
+                0 0 0 75px rgba(56,189,248,.02);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            box-shadow: 0 8px 25px rgba(14,165,233,.25);
+            font-size: 23px;
+        }
+
+        .brand-logo h2 {
+            font-size: 21px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .brand-logo span {
+            display: block;
+            color: #8ba6c5;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            margin-top: 45px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 13px;
+            background: rgba(16,185,129,.09);
+            border: 1px solid rgba(16,185,129,.25);
+            border-radius: 30px;
+            color: #55ddb1;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .6px;
+            margin-bottom: 30px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #34d399;
+        }
+
+        .brand-content h1 {
+            font-size: 43px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+        }
+
+        .brand-content h1 span {
+            color: #38bdf8;
+        }
+
+        .brand-content p {
+            color: #9aacc2;
+            line-height: 1.9;
+            font-size: 14px;
+            max-width: 410px;
+        }
+
+        .feature-list {
+            margin-top: 38px;
+            display: flex;
+            flex-direction: column;
+            gap: 19px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #c5d4e7;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(56,189,248,.10);
+            border: 1px solid rgba(56,189,248,.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+        }
+
+        .brand-footer {
+            color: #61758f;
+            font-size: 11px;
+            position: relative;
+            z-index: 1;
+            margin-top: 50px;
+        }
+
+        /* RIGHT FORM SECTION */
+
+        .form-section {
+            padding: 55px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading h2 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #8497af;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #0a1424;
+            border: 1px solid #263951;
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 27px;
+        }
+
+        .tab {
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: #8194ad;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .tab.active {
+            background: #147eb5;
+            color: white;
+            box-shadow: 0 4px 15px rgba(20,126,181,.2);
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+            animation: appear .3s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .field {
+            margin-bottom: 19px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #c9d6e7;
+            margin-bottom: 9px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: 14px 43px 14px 15px;
+            background: #0a1424;
+            border: 1px solid #2b3d56;
+            border-radius: 9px;
+            outline: none;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .25s;
+        }
+
+        .input-wrap input::placeholder {
+            color: #62748b;
+        }
+
+        .input-wrap input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56,189,248,.08);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8297b0;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            user-select: none;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 2px 0 23px;
+            font-size: 11px;
+            color: #91a2b8;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .remember input {
+            accent-color: #0ea5e9;
+        }
+
+        .form-options a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(100deg, #078ac5, #2563eb);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .25s;
+            box-shadow: 0 8px 22px rgba(14,116,190,.18);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(14,116,190,.3);
+        }
+
+        .error {
+            background: rgba(239,68,68,.10);
+            border: 1px solid rgba(239,68,68,.25);
+            color: #ff9ba8;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 19px;
+            line-height: 1.5;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #7488a2;
+            font-size: 11px;
+            margin-top: 24px;
+        }
+
+        .bottom-text {
+            text-align: center;
+            color: #536780;
+            font-size: 10px;
+            margin-top: 38px;
+        }
+
+        @media(max-width: 800px) {
+            body {
+                padding: 15px;
+            }
+
+            .main-container {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-section {
+                padding: 30px;
+                min-height: 300px;
+                border-right: none;
+                border-bottom: 1px solid #263951;
+            }
+
+            .brand-content {
+                margin-top: 35px;
+            }
+
+            .brand-content h1 {
+                font-size: 31px;
+            }
+
+            .feature-list {
+                display: none;
+            }
+
+            .brand-footer {
+                margin-top: 35px;
+            }
+
+            .form-section {
+                padding: 35px 28px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .brand-section,
+            .form-section {
+                padding: 25px 20px;
+            }
+
+            .brand-content h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- LEFT BRANDING PANEL -->
+
+    <section class="brand-section">
+
+        <div class="brand-logo">
+            <div class="logo-icon">⬡</div>
+
+            <div>
+                <h2>SENTINEL AI</h2>
+                <span>SECURITY OPERATIONS</span>
+            </div>
+        </div>
+
+        <div class="brand-content">
+
+            <div class="status">
+                <span class="status-dot"></span>
+                SECURITY PLATFORM
+            </div>
+
+            <h1>
+                Intelligent Security.<br>
+                <span>Stronger Protection.</span>
+            </h1>
+
+            <p>
+                Investigate security events, identify suspicious
+                activities, assess potential threats, and explore
+                actionable security recommendations through one
+                unified platform.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">
+                    <div class="feature-icon">⌕</div>
+                    <span>Security Log Investigation</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">◈</div>
+                    <span>Multi-Agent Threat Analysis</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">▣</div>
+                    <span>Risk Assessment & Reports</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            © 2026 Sentinel AI. All rights reserved.
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN / SIGNUP PANEL -->
+
+    <section class="form-section">
+
+        <div class="form-heading">
+            <h2>Welcome to Sentinel</h2>
+            <p>Access your security operations workspace.</p>
+        </div>
+
+        <div class="tabs">
+
+            <button
+                type="button"
+                class="tab active"
+                id="loginTab"
+                onclick="showPanel('login')">
+                Sign In
+            </button>
+
+            <button
+                type="button"
+                class="tab"
+                id="signupTab"
+                onclick="showPanel('signup')">
+                Sign Up
+            </button>
+
+        </div>
+
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+
+        <!-- LOGIN FORM -->
+
+        <div class="form-panel active" id="loginPanel">
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="field">
+                    <label for="username">Username</label>
+
+                    <div class="input-wrap">
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <span
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)">
+                            SHOW
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" onclick="return false;">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Sign In to Dashboard →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- SIGNUP FORM -->
+
+        <div class="form-panel" id="signupPanel">
+
+            <form method="POST" action="{{ url_for('signup') }}">
+
+                <div class="field">
+                    <label for="full_name">Full Name</label>
+
+                    <div class="input-wrap">
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrap">
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="new_username">Username</label>
+
+                    <div class="input-wrap">
+                        <input
+                            type="text"
+                            id="new_username"
+                            name="username"
+                            placeholder="Create a username"
+                            autocomplete="username"
+                            required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="new_password">Password</label>
+
+                    <div class="input-wrap">
+                        <input
+                            type="password"
+                            id="new_password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required>
+
+                        <span
+                            class="toggle-password"
+                            onclick="togglePassword('new_password', this)">
+                            SHOW
+                        </span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create Account →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="security-note">
+            <span>🔒</span>
+            Secure access to your workspace
+        </div>
+
+        <div class="bottom-text">
+            SENTINEL AI · CYBERSECURITY INVESTIGATION PLATFORM
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    function showPanel(panel) {
+
+        document.getElementById("loginPanel").classList.remove("active");
+        document.getElementById("signupPanel").classList.remove("active");
+
+        document.getElementById("loginTab").classList.remove("active");
+        document.getElementById("signupTab").classList.remove("active");
+
+        if (panel === "login") {
+            document.getElementById("loginPanel").classList.add("active");
+            document.getElementById("loginTab").classList.add("active");
+        } else {
+            document.getElementById("signupPanel").classList.add("active");
+            document.getElementById("signupTab").classList.add("active");
+        }
+    }
+
+
+    function togglePassword(inputId, element) {
+
+        const input = document.getElementById(inputId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            element.textContent = "HIDE";
+        } else {
+            input.type = "password";
+            element.textContent = "SHOW";
+        }
+    }
+
+</script>
+
+</body>
+</html>
