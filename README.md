@@ -16,6 +16,9 @@ An intelligent cybersecurity monitoring and investigation platform built using P
 - **Attack Simulation:** Test security monitoring using controlled simulations.
 - **Reports:** Generate and download investigation reports.
 - **Authentication:** Login and signup functionality.
+## Application Dashboard
+
+![Sentinel AI Dashboard](screenshots/dashboard.png.jpeg)
 
 ## Technologies Used
 
